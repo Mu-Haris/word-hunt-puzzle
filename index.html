@@ -3,8 +3,16 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Word Hunt Puzzle — Kinex Apps</title>
-<meta name="description" content="Word Hunt Puzzle — a beautifully crafted word search adventure through 100 levels of jungle temples and hidden glyphs. Free on the App Store." />
+<title>Word Hunt Puzzle: Word Search Game for iPhone and iPad</title>
+<meta name="description" content="Word Hunt Puzzle is a relaxing word search adventure with 250 levels across 5 hand-painted jungle chapters. Find hidden words, beat the hourglass, earn 3 stars and play offline. Free on the App Store." />
+<link rel="icon" type="image/png" href="images/favicon.png" />
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+<meta name="apple-itunes-app" content="app-id=6774926468" />
+<meta property="og:title" content="Word Hunt Puzzle: Word Search" />
+<meta property="og:description" content="Find hidden words in a hand-painted jungle. 250 levels, 5 chapters, play offline. Free on the App Store." />
+<meta property="og:image" content="https://mu-haris.github.io/word-hunt-puzzle/images/icon-256.png" />
+<meta property="og:url" content="https://mu-haris.github.io/word-hunt-puzzle/" />
+<meta property="og:type" content="website" />
 <style>
   :root {
     --gold-deep: #C8902F;
@@ -26,20 +34,60 @@
   }
   header {
     text-align: center;
-    padding: 60px 20px 40px;
+    padding: 48px 20px 28px;
     color: var(--gold-glow);
+  }
+  .app-icon {
+    width: 128px; height: 128px;
+    border-radius: 28px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    margin-bottom: 18px;
   }
   h1 {
     font-size: clamp(36px, 6vw, 56px);
     font-weight: 900;
     letter-spacing: 1px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     text-shadow: 2px 2px 0 var(--stone-outline), 0 0 24px rgba(0,0,0,0.4);
   }
   .tagline {
-    font-size: clamp(16px, 2.4vw, 20px);
-    opacity: 0.9;
-    font-style: italic;
+    font-size: clamp(17px, 2.4vw, 21px);
+    opacity: 0.95;
+    max-width: 640px;
+    margin: 0 auto 22px;
+  }
+  .cta {
+    display: inline-block;
+    background: var(--gold-bright);
+    color: var(--text-deep);
+    padding: 14px 30px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 18px;
+    border: 2px solid var(--gold-deep);
+    box-shadow: 0 4px 0 var(--stone-outline);
+    transition: transform 0.1s ease;
+  }
+  .cta:hover { transform: translateY(-2px); }
+  .cta-note { color: var(--gold-glow); font-size: 14px; margin-top: 10px; opacity: 0.85; }
+  .shots {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding: 12px 20px 24px;
+    scroll-snap-type: x mandatory;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .shots img {
+    height: min(560px, 70vh);
+    width: auto;
+    border-radius: 20px;
+    border: 3px solid var(--stone-outline);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    scroll-snap-align: center;
+    flex: 0 0 auto;
   }
   main {
     max-width: 920px;
@@ -69,21 +117,16 @@
     margin-bottom: 16px;
   }
   .card p { margin-bottom: 12px; font-size: 16px; }
-  .qr-block {
-    text-align: center;
-  }
+  .card ol { margin: 0 0 12px 22px; }
+  .card li { margin-bottom: 6px; }
+  .qr-block { text-align: center; }
   .qr-block img {
-    width: 240px; height: 240px;
+    width: 220px; height: 220px;
     background: white;
     padding: 12px;
     border-radius: 12px;
     border: 2px solid var(--stone-outline);
-    margin-bottom: 16px;
-  }
-  .qr-block .caption {
-    font-size: 14px;
-    color: var(--stone-outline);
-    margin-top: 6px;
+    margin-bottom: 12px;
   }
   .features {
     display: grid;
@@ -135,34 +178,58 @@
 </head>
 <body>
 <header>
+  <img class="app-icon" src="images/icon-256.png" alt="Word Hunt Puzzle app icon" width="128" height="128" />
   <h1>Word Hunt Puzzle</h1>
-  <p class="tagline">A jungle temple adventure through 100 levels of hidden words.</p>
+  <p class="tagline">Find hidden words in a hand-painted jungle. 250 relaxing word search levels across 5 chapters, and you can play offline.</p>
+  <a class="cta" href="https://apps.apple.com/app/id6774926468">Download on the App Store</a>
+  <p class="cta-note">Free for iPhone and iPad. Optional one-time purchase to remove ads.</p>
 </header>
-<main>
-  <div class="card qr-block">
-    <h2>Get it on the App Store</h2>
-    <img id="qr-image" src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&amp;data=https%3A%2F%2Fapps.apple.com%2Fapp%2Fword-hunt-puzzle" alt="QR code linking to Word Hunt Puzzle on the App Store" />
-    <p>Scan the QR code with your iPhone camera, or tap the button below.</p>
-    <div class="links" style="justify-content:center;">
-      <a id="appstore-link" href="https://apps.apple.com/app/word-hunt-puzzle">Open in App Store</a>
-    </div>
-    <p class="caption">QR points to the App Store search/listing for Word Hunt Puzzle. Once the app is approved, replace the URL with the canonical <code>apps.apple.com/app/idXXXXXXXXX</code> link.</p>
-  </div>
 
+<section class="shots" aria-label="Screenshots">
+  <img src="images/01-find-words.jpg" alt="Find hidden words: a Level 1 grid with TREE, LEAF and BARK found" loading="lazy" />
+  <img src="images/02-explore-levels.jpg" alt="Explore 250 levels: the jungle trail map reaching level 250" loading="lazy" />
+  <img src="images/03-swipe.jpg" alt="Swipe in any direction: a 9x9 grid with diagonal and backwards words" loading="lazy" />
+  <img src="images/04-beat-the-clock.jpg" alt="Beat the clock: the hourglass timer counting down" loading="lazy" />
+  <img src="images/05-hints.jpg" alt="Need a hint: a hint marks where a word starts" loading="lazy" />
+  <img src="images/06-stars.jpg" alt="Earn 3 stars: the chapter complete panel" loading="lazy" />
+</section>
+
+<main>
   <div class="card">
     <h2>About the game</h2>
-    <p>Word Hunt Puzzle is a premium word search game built with pure SpriteKit — no images, every visual is hand-drawn in code. Search across 100 levels of jungle temples, riverside trails, and hidden sanctuaries, with carved-stone letter grids, animated mascots, and a satisfying tactile feel.</p>
+    <p>Word Hunt Puzzle is a classic word search with a cozy adventure twist. Swipe across the letters, spot every hidden word and follow a winding jungle trail through 250 levels. Professor Glyph, a wise old tortoise, guides your hunt past waterfalls, temples and hidden ruins.</p>
     <div class="features">
-      <div class="feature"><strong>100 levels</strong>5 themed chapters, escalating grid sizes and difficulty.</div>
-      <div class="feature"><strong>Pure code visuals</strong>Hand-drawn via SKShapeNode + UIBezierPath, no image assets.</div>
-      <div class="feature"><strong>Premium feel</strong>Hit-stop, easing curves, particle effects, cinematic level-complete sequences.</div>
-      <div class="feature"><strong>Hint cap</strong>2 hints per level keep the puzzle honest.</div>
+      <div class="feature"><strong>250 levels</strong>5 chapters: Whispering Woods, Riverside Trail, Temple Steps, Lost Plaza and Hidden Sanctuary.</div>
+      <div class="feature"><strong>8 directions</strong>Words hide across, down, backwards and diagonally. Grids grow from 6x6 to 9x9.</div>
+      <div class="feature"><strong>Beat the hourglass</strong>Every level has a timer. Need more time? Watch a short optional video for 30 extra seconds.</div>
+      <div class="feature"><strong>Free hints</strong>2 hints in every level show where a word starts. No coins, nothing to grind.</div>
+      <div class="feature"><strong>Earn 3 stars</strong>Finish a level without hints for a perfect score, and replay to improve.</div>
+      <div class="feature"><strong>Play offline</strong>No Wi-Fi, no account and no sign-up. Progress is saved on your device.</div>
     </div>
   </div>
 
   <div class="card">
-    <h2>Support &amp; Legal</h2>
-    <p>Questions, feedback, or a bug to report? We'd love to hear from you.</p>
+    <h2>How to play</h2>
+    <ol>
+      <li>Tap PLAY and pick the next level on the jungle trail.</li>
+      <li>Swipe across the letters to select a word from the list.</li>
+      <li>Find every word before the hourglass runs out.</li>
+      <li>Stuck? Tap Hint to see where a word starts.</li>
+    </ol>
+  </div>
+
+  <div class="card qr-block">
+    <h2>Get it on your iPhone</h2>
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&amp;data=https%3A%2F%2Fapps.apple.com%2Fapp%2Fid6774926468" alt="QR code linking to Word Hunt Puzzle on the App Store" />
+    <p>Scan with your iPhone camera, or tap the button below.</p>
+    <div class="links" style="justify-content:center;">
+      <a href="https://apps.apple.com/app/id6774926468">Open in the App Store</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Support and legal</h2>
+    <p>Questions, feedback, or a bug to report? We would love to hear from you.</p>
     <div class="links">
       <a href="support.html">Support</a>
       <a href="privacy.html" class="secondary">Privacy Policy</a>
@@ -171,7 +238,7 @@
   </div>
 </main>
 <footer>
-  <p>© <span id="year"></span> Kinex Apps · <a href="https://kinexapps.com/">kinexapps.com</a> · <a href="mailto:muhammadharisgift1@gmail.com">muhammadharisgift1@gmail.com</a></p>
+  <p>&copy; <span id="year"></span> Kinex Apps &middot; <a href="https://kinexapps.com/">kinexapps.com</a> &middot; <a href="mailto:muhammadharisgift1@gmail.com">muhammadharisgift1@gmail.com</a></p>
 </footer>
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
